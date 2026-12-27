@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mustang Service Auto - servicii auto în Satu Mare.">
+  <title>Mustang Service Auto | Satu Mare</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101010;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    :root {
+      --gold: #c9a45c;
+      --dark: #101010;
+      --gray: #1b1b1b;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #090909;
+      border-bottom: 1px solid #292929;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 10px;
+      color: white;
+      letter-spacing: 4px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 570px;
+      padding: 110px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, #101010 5%, #101010dd 55%, #10101055),
+        linear-gradient(135deg, #29251d, #101010 70%);
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .tag {
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 75px);
+      line-height: 1.05;
+      margin: 22px 0;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #bbb;
+      max-width: 470px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #111;
+      padding: 14px 27px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 3px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+    }
+
+    section {
+      padding: 85px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .section-title span {
+      color: var(--gold);
+    }
+
+    .section-title p {
+      color: #999;
+    }
+
+    .services {
+      background: #151515;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: #202020;
+      padding: 30px 24px;
+      border-bottom: 2px solid #373737;
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .service-card h3 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .about {
+      text-align: center;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .about p {
+      color: #aaa;
+      margin-top: 20px;
+    }
+
+    .contact {
+      background: #181818;
+      text-align: center;
+    }
+
+    .contact p {
+      color: #aaa;
+      margin: 12px 0 25px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+      background: #090909;
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 0;
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 490px;
+        padding: 75px 7%;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      MUSTANG
+      <span>SERVICE AUTO</span>
+    </div>
+
+    <nav>
+      <a href="#home">Acasă</a>
+      <a href="#services">Servicii</a>
+      <a href="#about">Despre noi</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="tag">MUSTANG SERVICE AUTO · SATU MARE</div>
+
+        <h1>
+          ATENȚIE PENTRU MAȘINA TA.
+          <span>STANDARD FĂRĂ COMPROMISURI.</span>
+        </h1>
+
+        <p>
+          Profesionalism, atenție la detalii și servicii
+          auto într-un singur loc.
+        </p>
+
+        <a href="#contact" class="btn">
+          CONTACTEAZĂ-NE
+        </a>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-title">
+        <h2>SERVICIILE <span>NOASTRE</span></h2>
+        <p>Soluții pentru întreținerea automobilului tău.</p>
+      </div>
+
+      <div class="service-grid">
+        <div class="service-card">
+          <h3>Mecanică auto</h3>
+          <p>Întreținere și reparații ale componentelor mecanice.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Diagnoză auto</h3>
+          <p>Identificarea și verificarea problemelor tehnice.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Revizii periodice</h3>
+          <p>Verificări și operațiuni de întreținere.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Sistem de frânare</h3>
+          <p>Verificarea și întreținerea sistemului de frânare.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Suspensie</h3>
+          <p>Verificarea componentelor suspensiei și direcției.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Consultanță auto</h3>
+          <p>Informații și îndrumare pentru întreținerea mașinii.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about">
+        <div class="section-title">
+          <h2>DESPRE <span>MUSTANG</span></h2>
+          <p>Calitate. Seriozitate. Profesionalism.</p>
+        </div>
+
+        <p>
+          Mustang Service Auto își propune să ofere
+          servicii auto la standarde ridicate, punând
+          accent pe atenția la detalii și satisfacția
+          fiecărui client.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-title">
+        <h2>HAI SĂ <span>VORBIM</span></h2>
+        <p>Ai nevoie de informații sau dorești o programare?</p>
+      </div>
+
+      <a href="tel:+40000000000" class="btn">
+        SUNĂ ACUM
+      </a>
+
+      <p>Satu Mare, România</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Mustang Service Auto. Toate drepturile rezervate.
+  </footer>
+
+</body>
+</html>
