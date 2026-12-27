@@ -2,285 +2,282 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mustang Service Auto - service auto în Satu Mare.">
-<title>Mustang Service Auto | Satu Mare</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg:#101114;
-  --panel:#191b20;
-  --gold:#e7a43b;
-  --white:#f5f5f2;
-  --muted:#a6a8ad;
-  --line:rgba(255,255,255,.1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.6}
-a{text-decoration:none;color:inherit}
-.wrap{width:min(1150px,calc(100% - 36px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:#101114ed;border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
-nav{height:76px;display:flex;align-items:center;justify-content:space-between}
-.logo{font:700 19px 'Space Grotesk';color:var(--gold)}
-.logo small{display:block;color:#aaa;font:600 10px 'DM Sans';letter-spacing:3px}
-.links{display:flex;gap:25px;align-items:center;font-size:14px}
-.links a:hover{color:var(--gold)}
-.btn{display:inline-block;padding:13px 20px;border-radius:7px;background:var(--gold);color:#17130d;font-weight:800;border:0;cursor:pointer}
-.btn:hover{background:#f4bd63}
-.outline{background:transparent;color:white;border:1px solid var(--line)}
-.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px;border-radius:6px;font-size:20px}
-.hero{min-height:620px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 45%,#e7a43b25,transparent 38%),linear-gradient(120deg,#101114,#202127)}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:80px 0}
-.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif}
-h1{font-size:clamp(44px,6vw,78px);line-height:1;letter-spacing:-4px;margin:20px 0}
-h1 span{color:var(--gold)}
-.hero p{color:#bbb;font-size:17px;max-width:530px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.car{height:330px;border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#ffffff12,#ffffff03);display:grid;place-items:center;position:relative;overflow:hidden}
-.car:before{content:"M";font:700 250px 'Space Grotesk';color:#e7a43b20}
-.car:after{content:"MUSTANG SERVICE AUTO";position:absolute;bottom:20px;letter-spacing:4px;color:#ccc;font-size:11px}
-.car svg{position:absolute;width:95%;z-index:1}
-.stats{border-block:1px solid var(--line);background:#15171b}
-.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0;text-align:center;gap:15px}
-.stats strong{color:var(--gold);font-size:17px}
-section{padding:85px 0}
-.heading{max-width:650px;margin-bottom:35px}
-.heading h2{font-size:clamp(30px,4vw,48px);line-height:1.1;margin:13px 0}
-.heading p,.service p,.about p{color:var(--muted)}
-.services{background:#14161a}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:25px;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.icon{font-size:30px;color:var(--gold);margin-bottom:14px}
-.card h3{font-size:19px;margin-bottom:9px}
-.card p{font-size:14px}
-.card a{display:inline-block;margin-top:17px;color:var(--gold);font-weight:700;font-size:13px}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.about-image{min-height:340px;border-radius:15px;background:radial-gradient(circle,#e7a43b35,transparent 60%),#202329;display:grid;place-items:center;border:1px solid var(--line)}
-.about-image span{font:700 120px 'Space Grotesk';color:var(--gold)}
-.about h2{font-size:42px;line-height:1.1;margin:14px 0}
-.about p{margin:13px 0}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
-.checks span:before{content:"✓";color:var(--gold);margin-right:8px}
-.booking{background:linear-gradient(120deg,#1d2026,#121418)}
-.booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px}
-.booking-info h2{font-size:42px;line-height:1.1;margin:15px 0}
-.booking-info p{color:var(--muted)}
-.contact-item{margin-top:22px}
-.contact-item strong{display:block;color:var(--gold)}
-.form{background:#202329;border:1px solid var(--line);border-radius:13px;padding:26px}
-.form h3{font-size:23px}
-.form>p{color:var(--muted);font-size:13px;margin-bottom:20px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-label{font-size:13px;font-weight:700}
-input,select,textarea{width:100%;padding:12px;background:#15171c;border:1px solid #ffffff20;border-radius:7px;color:white;font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-textarea{min-height:90px;resize:vertical}
-.form button{width:100%;margin-top:17px}
-.note{font-size:11px;color:var(--muted);margin-top:12px}
-#message{display:none;margin-top:12px;color:var(--gold);font-size:13px}
-.contact-band{background:var(--gold);color:#17130d;padding:32px 0}
-.contact-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
-.contact-row h2{font-size:27px}
-.contact-row .btn{background:#17191e;color:white}
-footer{padding:45px 0 20px;background:#0b0c0f}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;padding-bottom:30px}
-footer p,footer a{color:var(--muted);font-size:13px}
-footer h3{margin-bottom:12px}
-footer a{display:block;margin:7px 0}
-.copyright{border-top:1px solid var(--line);padding-top:18px;color:#777;font-size:12px}
-@media(max-width:800px){
- .hero-grid,.about-grid,.booking-grid{grid-template-columns:1fr}
- .hero{min-height:auto}
- .hero-grid{padding:60px 0}
- .car{height:250px}
- .cards{grid-template-columns:1fr 1fr}
- .links{display:none;position:absolute;top:76px;left:0;right:0;background:#17191e;padding:22px;flex-direction:column}
- .links.open{display:flex}
- .menu{display:block}
- .footer-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:520px){
- .cards,.fields,.stats .wrap{grid-template-columns:1fr}
- .stats .wrap{gap:20px}
- .contact-row{align-items:flex-start;flex-direction:column}
- .footer-grid{grid-template-columns:1fr}
- .hero h1{letter-spacing:-2px}
- section{padding:65px 0}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mustang Service Auto — service auto în Satu Mare. Mentenanță, diagnoză și reparații. Programează o vizită.">
+  <meta name="theme-color" content="#101114">
+  <title>Mustang Service Auto | Satu Mare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101114;--panel:#17191e;--panel2:#1d2026;--line:rgba(255,255,255,.1);--text:#f5f5f2;--muted:#a6a8ad;--accent:#e7a43b;--accent2:#f4bd63;--max:1180px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent2);font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .eyebrow:before{content:'';width:25px;height:2px;background:var(--accent)}
+    .section{padding:94px 0}
+    .section-head{max-width:680px;margin-bottom:38px}
+    .section-head h2{font:700 clamp(2rem,4vw,3.2rem)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:13px 0}
+    .section-head p{color:var(--muted);max-width:590px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:8px;font-weight:800;border:1px solid transparent;cursor:pointer;transition:.2s}
+    .btn-primary{background:var(--accent);color:#17130d}
+    .btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+    .btn-outline{border-color:var(--line);background:rgba(255,255,255,.03)}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent2)}
+    header{position:sticky;top:0;z-index:20;background:rgba(16,17,20,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font:700 1rem 'Space Grotesk',sans-serif;letter-spacing:.02em}
+    .brand-mark{width:42px;height:42px;border:1px solid rgba(231,164,59,.55);border-radius:10px;display:grid;place-items:center;color:var(--accent);font-size:1.2rem}
+    .brand small{display:block;color:var(--muted);font:500 .68rem 'DM Sans',sans-serif;letter-spacing:.16em}
+    .nav-links{display:flex;align-items:center;gap:27px;color:#d4d5d7;font-size:.9rem}
+    .nav-links a:hover{color:var(--accent2)}
+    .nav-cta{padding:10px 15px}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:8px 11px;font-size:1.2rem}
+    .hero{position:relative;min-height:650px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 45%,rgba(231,164,59,.16),transparent 36%),linear-gradient(110deg,#101114 0%,#15171b 58%,#202127 100%)}
+    .hero:after{content:'MUSTANG';position:absolute;right:-2vw;bottom:-75px;font:700 clamp(7rem,20vw,19rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.09em;color:rgba(255,255,255,.025);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1fr;align-items:center;gap:45px;padding:95px 0;position:relative;z-index:1}
+    .hero h1{font:700 clamp(3rem,6.3vw,5.6rem)/.98 'Space Grotesk',sans-serif;letter-spacing:-.065em;margin:20px 0}
+    .hero h1 span{color:var(--accent)}
+    .hero-copy{font-size:1.05rem;color:#b9bbc0;max-width:560px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .hero-meta{display:flex;gap:25px;flex-wrap:wrap;margin-top:42px;color:var(--muted);font-size:.82rem}
+    .hero-meta strong{display:block;color:#fff;font-size:.95rem}
+    .trust-strip{border-bottom:1px solid var(--line);background:#14161a}
+    .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px 0}
+    .trust-item{display:flex;align-items:center;justify-content:center;gap:12px;color:#d8d9dc;font-size:.88rem}
+    .trust-item b{color:var(--accent);font-size:1.25rem}
+    .services{background:#131519}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service-card{background:linear-gradient(145deg,#1b1e24,#16181d);border:1px solid var(--line);border-radius:13px;padding:27px;min-height:225px;transition:.25s}
+    .service-card:hover{transform:translateY(-5px);border-color:rgba(231,164,59,.5)}
+    .service-icon{width:48px;height:48px;border-radius:10px;background:rgba(231,164,59,.12);display:grid;place-items:center;color:var(--accent);font-size:1.35rem;margin-bottom:20px}
+    .service-card h3{font:700 1.18rem 'Space Grotesk',sans-serif;margin-bottom:9px}
+    .service-card p{color:var(--muted);font-size:.9rem}
+    .service-card a{display:inline-block;color:var(--accent2);font-weight:700;font-size:.82rem;margin-top:17px}
+    .about-grid{display:grid;grid-template-columns:1fr;gap:65px;align-items:center}
+    .about-copy{max-width:850px}
+    .about-copy h2{font:700 clamp(2rem,4vw,3.1rem)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:14px 0 18px}
+    .about-copy p{color:var(--muted);margin-bottom:15px}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+    .checks span{font-size:.88rem;color:#e3e3e1}
+    .checks span:before{content:'✓';color:var(--accent);font-weight:900;margin-right:9px}
+    .booking{background:linear-gradient(120deg,#1b1d22,#121418)}
+    .booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}
+    .booking-info h2{font:700 clamp(2rem,4vw,3.2rem)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:15px 0}
+    .booking-info p{color:var(--muted)}
+    .info-line{display:flex;gap:13px;margin-top:24px;align-items:flex-start}
+    .info-line i{font-style:normal;color:var(--accent);font-size:1.2rem}
+    .info-line strong{display:block}
+    .info-line small{color:var(--muted)}
+    .form-card{padding:28px;background:#202329;border:1px solid var(--line);border-radius:14px}
+    .form-card h3{font:700 1.35rem 'Space Grotesk',sans-serif;margin-bottom:5px}
+    .form-card>p{color:var(--muted);font-size:.85rem;margin-bottom:22px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.82rem;font-weight:700;color:#e4e4e2}
+    .field input,.field select,.field textarea{width:100%;background:#15171c;border:1px solid rgba(255,255,255,.13);border-radius:7px;padding:12px 13px;color:white;outline:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+    .field input::placeholder,.field textarea::placeholder{color:#777b83}
+    .field textarea{min-height:95px;resize:vertical}
+    .form-submit{width:100%;margin-top:18px}
+    .form-note{font-size:.75rem;color:var(--muted);margin-top:12px}
+    .form-message{display:none;margin-top:14px;padding:12px;border-radius:7px;background:rgba(231,164,59,.12);color:#f2c77f;font-size:.85rem}
+    .social-section{padding:62px 0;background:#14161a;border-top:1px solid var(--line)}
+    .social-head{text-align:center;margin:0 auto 28px;max-width:650px}
+    .social-head h2{font:700 clamp(1.8rem,3.5vw,2.6rem)/1.1 'Space Grotesk',sans-serif;margin:12px 0}
+    .social-head p{color:var(--muted)}
+    .social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .social-card{min-height:145px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#202329,#17191e);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px;transition:.2s}
+    .social-card:hover{transform:translateY(-4px);border-color:rgba(231,164,59,.55)}
+    .social-symbol{width:43px;height:43px;border-radius:12px;background:rgba(231,164,59,.13);color:var(--accent2);display:grid;place-items:center;font-size:1.35rem;font-weight:800}
+    .social-card strong{font:700 1rem 'Space Grotesk',sans-serif}
+    .social-card small{color:var(--muted);font-size:.76rem}
+    .social-card.demo{opacity:.72;cursor:default}
+    .call-panel{margin-top:18px;border:1px solid rgba(231,164,59,.35);border-radius:13px;padding:22px 25px;background:rgba(231,164,59,.07);display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .call-panel p{color:var(--muted);font-size:.88rem}
+    .call-panel strong{display:block;font:700 1.15rem 'Space Grotesk',sans-serif;margin-bottom:3px}
+    @media(max-width:850px){.social-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.social-grid{grid-template-columns:1fr 1fr}.social-card{min-height:130px;padding:14px}.call-panel{align-items:flex-start;flex-direction:column}}
+    .contact-band{padding:34px 0;background:var(--accent);color:#19140d}
+    .contact-row{display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .contact-row h2{font:700 clamp(1.5rem,3vw,2.25rem) 'Space Grotesk',sans-serif}
+    .contact-row p{opacity:.8}
+    .contact-row .btn{background:#17191e;color:#fff;white-space:nowrap}
+    footer{padding:55px 0 25px;background:#0b0c0f}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:45px;padding-bottom:38px}
+    .footer-about p{color:var(--muted);max-width:360px;margin-top:15px;font-size:.9rem}
+    .footer-col h4{font:700 1rem 'Space Grotesk',sans-serif;margin-bottom:14px}
+    .footer-col a,.footer-col p{display:block;color:var(--muted);font-size:.88rem;margin:8px 0}
+    .footer-col a:hover{color:var(--accent2)}
+    .copyright{border-top:1px solid var(--line);padding-top:20px;color:#777b83;font-size:.78rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:#15171b;padding:20px;width:100%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:15px}
+      .nav-links.open{display:flex}
+      .menu-btn{display:block}
+      .nav-cta{display:none}
+      .hero-grid,.about-grid,.booking-grid{grid-template-columns:1fr}
+      .hero{min-height:auto}
+      .hero-grid{padding:65px 0 45px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .about-grid{gap:35px}
+      .booking-grid{gap:35px}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .footer-about{grid-column:1/-1}
+    }
+    @media(max-width:560px){
+      .wrap{width:min(100% - 30px,var(--max))}
+      .section{padding:70px 0}
+      .hero h1{font-size:3.25rem}
+      .hero-copy{font-size:.96rem}
+      .hero-meta{gap:18px}
+      .trust-grid{grid-template-columns:1fr;gap:13px}
+      .trust-item{justify-content:flex-start}
+      .cards{grid-template-columns:1fr}
+      .service-card{min-height:0}
+      .checks{grid-template-columns:1fr}
+      .form-card{padding:20px}
+      .form-grid{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+      .contact-row{align-items:flex-start;flex-direction:column}
+      .footer-grid{grid-template-columns:1fr;gap:28px}
+      .footer-about{grid-column:auto}
+      .brand{font-size:.9rem}
+    }
+  </style>
 </head>
-
 <body>
-<header>
-<div class="wrap">
-<nav>
-<a href="#acasa" class="logo">MUSTANG SERVICE AUTO<small>SATU MARE • ROMÂNIA</small></a>
-<div class="links" id="links">
-<a href="#acasa">Acasă</a>
-<a href="#servicii">Servicii</a>
-<a href="#despre">Despre noi</a>
-<a href="#programare">Programare</a>
-<a href="#contact">Contact</a>
-</div>
-<button class="menu" id="menu">☰</button>
-</nav>
-</div>
-</header>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#acasa" aria-label="Mustang Service Auto - Acasă"><span class="brand-mark">M</span><span>MUSTANG SERVICE AUTO<small>SATU MARE • ROMÂNIA</small></span></a>
+      <nav class="nav-links" id="navLinks"><a href="#acasa">Acasă</a><a href="#servicii">Servicii</a><a href="#despre">Despre noi</a><a href="#programare">Programare</a><a href="#contact">Contact</a></nav>
+      <a class="btn btn-primary nav-cta" href="#programare">Programează-te <span>↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Deschide meniul">☰</button>
+    </div>
+  </header>
 
-<main>
-<section class="hero" id="acasa">
-<div class="wrap hero-grid">
-<div>
-<span class="eyebrow">Mustang Service Auto</span>
-<h1>Drumul tău.<br><span>Grija noastră.</span></h1>
-<p>Service auto în Satu Mare. Profesionalism, atenție la detalii și comunicare transparentă pentru mașina ta.</p>
-<div class="actions">
-<a href="#programare" class="btn">Programează-te →</a>
-<a href="#servicii" class="btn outline">Serviciile noastre</a>
-</div>
-</div>
-<div class="car">
-<svg viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg">
-<path d="M75 230 L120 160 Q140 140 200 130 L280 80 Q330 55 410 80 L510 120 Q550 130 590 180 L640 210 L650 260 L55 260Z" fill="#c98229" stroke="#f4bd63" stroke-width="5"/>
-<path d="M215 130 L295 85 Q350 65 405 85 L490 125Z" fill="#161c27" stroke="#e7a43b" stroke-width="4"/>
-<circle cx="185" cy="260" r="48" fill="#090a0d" stroke="#888" stroke-width="10"/>
-<circle cx="185" cy="260" r="20" fill="#aaa"/>
-<circle cx="530" cy="260" r="48" fill="#090a0d" stroke="#888" stroke-width="10"/>
-<circle cx="530" cy="260" r="20" fill="#aaa"/>
-</svg>
-</div>
-</div>
-</section>
+  <main>
+    <section class="hero" id="acasa">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Service auto • Satu Mare</span>
+          <h1>Mașina ta.<br><span>Grija noastră.</span></h1>
+          <p class="hero-copy">Îngrijire auto făcută cu atenție la detalii. De la verificări și mentenanță până la diagnoză și reparații, mașina ta merită servicii pe care te poți baza.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#programare">Solicită o programare <span>→</span></a><a class="btn btn-outline" href="#servicii">Descoperă serviciile</a></div>
+          <div class="hero-meta"><div><strong>Profesionalism</strong>Lucrări atent executate</div><div><strong>Transparență</strong>Discutăm înainte de reparație</div><div><strong>Satu Mare</strong>Service local</div></div>
+        </div>
+      </div>
+    </section>
 
-<div class="stats">
-<div class="wrap">
-<div><strong>Profesionalism</strong><br><small>Lucrări atent executate</small></div>
-<div><strong>Transparență</strong><br><small>Comunicare directă</small></div>
-<div><strong>Satu Mare</strong><br><small>Service auto local</small></div>
-</div>
-</div>
+    <div class="trust-strip"><div class="wrap trust-grid"><div class="trust-item"><b>✦</b><span>Comunicare clară și directă</span></div><div class="trust-item"><b>✦</b><span>Programări cu confirmare</span></div><div class="trust-item"><b>✦</b><span>Orientare spre calitate</span></div></div></div>
 
-<section class="services" id="servicii">
-<div class="wrap">
-<div class="heading">
-<span class="eyebrow">Serviciile noastre</span>
-<h2>Totul pentru mașina ta.</h2>
-<p>Alege serviciul de care ai nevoie și solicită o programare.</p>
-</div>
-<div class="cards">
-<article class="card"><div class="icon">⚙</div><h3>Mentenanță periodică</h3><p>Verificări și operațiuni de întreținere pentru mașina ta.</p><a href="#programare">Solicită detalii →</a></article>
-<article class="card"><div class="icon">⌕</div><h3>Diagnoză auto</h3><p>Identificarea problemelor și verificarea sistemelor electronice.</p><a href="#programare">Solicită detalii →</a></article>
-<article class="card"><div class="icon">⛭</div><h3>Reparații mecanice</h3><p>Verificarea și remedierea problemelor mecanice.</p><a href="#programare">Solicită detalii →</a></article>
-<article class="card"><div class="icon">◉</div><h3>Sistem de frânare</h3><p>Verificarea frânelor și recomandări de intervenție.</p><a href="#programare">Solicită detalii →</a></article>
-<article class="card"><div class="icon">❄</div><h3>Verificări sezoniere</h3><p>Pregătirea mașinii pentru sezonul rece și călătorii.</p><a href="#programare">Solicită detalii →</a></article>
-<article class="card"><div class="icon">＋</div><h3>Alte solicitări</h3><p>Descrie problema mașinii și discutăm soluțiile potrivite.</p><a href="#programare">Solicită detalii →</a></article>
-</div>
-</div>
-</section>
+    <section class="section services" id="servicii"><div class="wrap"><div class="section-head"><span class="eyebrow">Ce putem face pentru tine</span><h2>Servicii pentru fiecare drum.</h2><p>Alege categoria de care ai nevoie. Pentru o ofertă exactă, descrie-ne problema mașinii și revenim cu detalii.</p></div>
+      <div class="cards">
+        <article class="service-card"><div class="service-icon">⚙</div><h3>Mentenanță periodică</h3><p>Verificări și operațiuni de întreținere pentru funcționarea corectă a mașinii.</p><a href="#programare">Solicită detalii →</a></article>
+        <article class="service-card"><div class="service-icon">⌕</div><h3>Diagnoză auto</h3><p>Identificarea problemelor și verificarea sistemelor electronice ale vehiculului.</p><a href="#programare">Solicită detalii →</a></article>
+        <article class="service-card"><div class="service-icon">⛭</div><h3>Reparații mecanice</h3><p>Verificarea și remedierea problemelor mecanice, în funcție de constatare.</p><a href="#programare">Solicită detalii →</a></article>
+        <article class="service-card"><div class="service-icon">◉</div><h3>Sistem de frânare</h3><p>Verificarea componentelor sistemului de frânare și recomandări de intervenție.</p><a href="#programare">Solicită detalii →</a></article>
+        <article class="service-card"><div class="service-icon">❄</div><h3>Verificări sezoniere</h3><p>Controale utile înainte de sezonul rece sau de călătoriile lungi.</p><a href="#programare">Solicită detalii →</a></article>
+        <article class="service-card"><div class="service-icon">＋</div><h3>Alte solicitări</h3><p>Ai o problemă diferită? Trimite-ne detaliile și discutăm ce soluții sunt potrivite.</p><a href="#programare">Solicită detalii →</a></article>
+      </div>
+    </div></section>
 
-<section class="about" id="despre">
-<div class="wrap about-grid">
-<div class="about-image"><span>M.</span></div>
-<div>
-<span class="eyebrow">Despre Mustang</span>
-<h2>Seriozitate în fiecare intervenție.</h2>
-<p>Ne dorim ca experiența ta să fie simplă și transparentă. Ne explici ce se întâmplă cu mașina, stabilim pașii următori și discutăm înainte de efectuarea lucrărilor.</p>
-<p>Fiecare client trebuie să știe ce solicită și ce urmează.</p>
-<div class="checks">
-<span>Programare organizată</span>
-<span>Comunicare clară</span>
-<span>Atenție la detalii</span>
-<span>Confirmare înainte de vizită</span>
-</div>
-<a href="#programare" class="btn outline">Hai să discutăm →</a>
-</div>
-</div>
-</section>
+    <section class="section" id="despre"><div class="wrap about-grid"><div class="about-copy"><span class="eyebrow">Despre Mustang</span><h2>Seriozitate în fiecare intervenție.</h2><p>La Mustang Service Auto, ne dorim ca experiența ta să fie simplă și transparentă: ne explici ce se întâmplă cu mașina, stabilim pașii următori și discutăm înainte de efectuarea lucrărilor.</p><p>Lucrăm pentru ca fiecare client să știe ce solicită, ce urmează și cum poate obține o programare.</p><div class="checks"><span>Programare organizată</span><span>Comunicare transparentă</span><span>Atenție la detalii</span><span>Confirmare înainte de vizită</span></div><a class="btn btn-outline" href="#programare">Hai să discutăm <span>→</span></a></div></div></section>
 
-<section class="booking" id="programare">
-<div class="wrap booking-grid">
-<div class="booking-info">
-<span class="eyebrow">Programări</span>
-<h2>Următoarea oprire? La noi.</h2>
-<p>Completează formularul cu datele tale și informațiile despre mașină. Programarea va fi confirmată de personalul service-ului.</p>
-<div class="contact-item"><strong>◷ Programare</strong><small>Cu confirmare manuală</small></div>
-<div class="contact-item"><strong>⌖ Locație</strong><small>Satu Mare, România</small></div>
-<div class="contact-item"><strong>✉ Contact</strong><small>Prin formularul de solicitare</small></div>
-</div>
+    <section class="section booking" id="programare"><div class="wrap booking-grid"><div class="booking-info"><span class="eyebrow">Programări</span><h2>Următoarea oprire? La noi.</h2><p>Completează formularul cu datele tale și informațiile despre mașină. Solicitarea este una de programare, iar vizita se consideră confirmată doar după ce primești confirmarea noastră.</p><div class="info-line"><i>◷</i><div><strong>Program de lucru</strong><small>Luni–Vineri: 09:00–18:00<br>Sâmbătă: 09:00–13:00<br>Duminică: Închis</small></div></div><div class="info-line"><i>⌖</i><div><strong>Adresa service-ului</strong><small><a href="https://www.google.com/maps/search/?api=1&query=Strada+Magnoliei+54%2C+Satu+Mare%2C+Romania" target="_blank" rel="noopener">Strada Magnoliei 54, Satu Mare</a></small></div></div><div class="info-line"><i>☎</i><div><strong>Telefon</strong><small><a href="tel:+40744281832">0744 281 832</a></small></div></div></div>
+      <form class="form-card" id="appointmentForm"><h3>Cere o programare</h3><p>Completează câmpurile de mai jos.</p><div class="form-grid">
+        <div class="field"><label for="name">Nume *</label><input id="name" name="name" autocomplete="name" placeholder="Numele tău" required></div>
+        <div class="field"><label for="phone">Telefon *</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx" required></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="nume@email.com"></div>
+        <div class="field"><label for="vehicle">Vehicul *</label><input id="vehicle" name="vehicle" placeholder="Ex.: Volkswagen Passat" required></div>
+        <div class="field"><label for="date">Data preferată *</label><input id="date" name="date" type="date" required></div>
+        <div class="field"><label for="time">Ora preferată *</label><select id="time" name="time" required><option value="">Selectează mai întâi data</option></select></div>
+        <div class="field full"><label for="details">Detalii despre problemă</label><textarea id="details" name="details" placeholder="Descrie pe scurt ce verificare sau reparație dorești..."></textarea></div>
+      </div><button class="btn btn-primary form-submit" type="submit">Trimite solicitarea <span>→</span></button><p class="form-note">* Câmpuri obligatorii. Formularul este pregătit vizual; conectarea la Supabase și trimiterea efectivă a solicitărilor se activează după configurarea cheilor proiectului.</p><div class="form-message" id="formMessage" role="status"></div></form>
+    </div></section>
 
-<form class="form" id="appointmentForm">
-<h3>Cere o programare</h3>
-<p>Completează câmpurile de mai jos.</p>
-<div class="fields">
-<div class="field"><label for="name">Nume *</label><input id="name" name="name" placeholder="Numele tău" required></div>
-<div class="field"><label for="phone">Telefon *</label><input id="phone" name="phone" type="tel" placeholder="07xx xxx xxx" required></div>
-<div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="nume@email.com"></div>
-<div class="field"><label for="vehicle">Vehicul *</label><input id="vehicle" name="vehicle" placeholder="Ex.: Volkswagen Passat" required></div>
-<div class="field"><label for="date">Data preferată *</label><input id="date" name="date" type="date" required></div>
-<div class="field"><label for="time">Ora preferată *</label>
-<select id="time" name="time" required>
-<option value="">Alege ora</option>
-<option>08:00</option><option>09:00</option>
-<option>10:00</option><option>11:00</option>
-<option>12:00</option><option>13:00</option>
-<option>14:00</option><option>15:00</option>
-<option>16:00</option>
-</select>
-</div>
-<div class="field full"><label for="details">Detalii despre problemă</label><textarea id="details" name="details" placeholder="Descrie problema mașinii..."></textarea></div>
-</div>
-<button class="btn" type="submit">Trimite solicitarea →</button>
-<div class="note">Formular demonstrativ. Conectarea la baza de date Supabase urmează să fie configurată.</div>
-<div id="message" role="status"></div>
-</form>
-</div>
-</section>
+    <section class="social-section" aria-labelledby="socialTitle">
+      <div class="wrap">
+        <div class="social-head">
+          <span class="eyebrow">Rămânem în contact</span>
+          <h2 id="socialTitle">Alege cum vrei să ne contactezi.</h2>
+          <p>Scrie-ne pe WhatsApp sau urmărește-ne pe rețelele sociale. Conturile Instagram și TikTok vor fi adăugate aici când vor fi create.</p>
+        </div>
+        <div class="social-grid">
+          <a class="social-card" href="https://wa.me/40744281832" target="_blank" rel="noopener">
+            <span class="social-symbol">◉</span><strong>WhatsApp</strong><small>Trimite-ne un mesaj</small>
+          </a>
+          <div class="social-card demo" aria-label="Instagram — cont în curând">
+            <span class="social-symbol">◎</span><strong>Instagram</strong><small>Cont disponibil în curând</small>
+          </div>
+          <div class="social-card demo" aria-label="TikTok — cont în curând">
+            <span class="social-symbol">♪</span><strong>TikTok</strong><small>Cont disponibil în curând</small>
+          </div>
+          <a class="social-card" href="tel:+40744281832">
+            <span class="social-symbol">☎</span><strong>Sună-ne</strong><small>0744 281 832</small>
+          </a>
+        </div>
+        <div class="call-panel">
+          <div><strong>Preferi să vorbim direct?</strong><p>Sună la Mustang Service Auto în timpul programului de lucru.</p></div>
+          <a class="btn btn-primary" href="tel:+40744281832">Sună acum · 0744 281 832</a>
+        </div>
+      </div>
+    </section>
 
-<div class="contact-band" id="contact">
-<div class="wrap contact-row">
-<div><h2>Ai nevoie de ajutor cu mașina?</h2><p>Suntem aici să discutăm solicitarea ta.</p></div>
-<a href="#programare" class="btn">Solicită o programare ↗</a>
-</div>
-</div>
-</main>
+    <section class="contact-band" id="contact"><div class="wrap contact-row"><div><h2>Ai nevoie de ajutor cu mașina?</h2><p>Trimite o solicitare și discutăm următorii pași.</p></div><a class="btn" href="#programare">Solicită o programare <span>↗</span></a></div></section>
+  </main>
 
-<footer>
-<div class="wrap">
-<div class="footer-grid">
-<div><a href="#acasa" class="logo">MUSTANG SERVICE AUTO<small>SATU MARE • ROMÂNIA</small></a><p style="margin-top:15px">Punem accent pe comunicare clară, atenție la detalii și o experiență simplă pentru fiecare client.</p></div>
-<div><h3>Navigare</h3><a href="#acasa">Acasă</a><a href="#servicii">Servicii</a><a href="#despre">Despre noi</a><a href="#programare">Programare</a></div>
-<div><h3>Contact</h3><p>Satu Mare, România</p><p>Datele de contact vor fi completate ulterior.</p></div>
-</div>
-<div class="copyright">© <span id="year"></span> Mustang Service Auto. Toate drepturile rezervate.</div>
-</div>
-</footer>
+  <footer><div class="wrap"><div class="footer-grid"><div class="footer-about"><a class="brand" href="#acasa"><span class="brand-mark">M</span><span>MUSTANG SERVICE AUTO<small>SATU MARE • ROMÂNIA</small></span></a><p>Service auto în Satu Mare. Punem accent pe comunicare clară, atenție la detalii și o experiență simplă pentru fiecare client.</p></div><div class="footer-col"><h4>Navigare</h4><a href="#acasa">Acasă</a><a href="#servicii">Servicii</a><a href="#despre">Despre noi</a><a href="#programare">Programare</a></div><div class="footer-col"><h4>Contact</h4><p><a href="https://www.google.com/maps/search/?api=1&query=Strada+Magnoliei+54%2C+Satu+Mare%2C+Romania" target="_blank" rel="noopener">Strada Magnoliei 54, Satu Mare</a></p><p><a href="tel:+40744281832">0744 281 832</a></p><p>Luni–Vineri: 09:00–18:00<br>Sâmbătă: 09:00–13:00<br>Duminică: Închis</p><a href="#programare">Trimite o solicitare →</a></div></div><div class="copyright"><span>© <span id="year"></span> Mustang Service Auto. Toate drepturile rezervate.</span><span>Realizat cu grijă pentru fiecare drum.</span></div></div></footer>
 
-<script>
-const menu=document.getElementById('menu');
-const links=document.getElementById('links');
-
-menu.addEventListener('click',()=>links.classList.toggle('open'));
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
-
-document.getElementById('year').textContent=new Date().getFullYear();
-
-const date=document.getElementById('date');
-const today=new Date();
-date.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-
-document.getElementById('appointmentForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  const message=document.getElementById('message');
-  message.style.display='block';
-  message.textContent='Formularul este demonstrativ. Programarea nu a fost încă salvată. Conectarea Supabase urmează.';
-});
-</script>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>navLinks.classList.remove('open')));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const dateInput=document.getElementById('date');
+    const timeSelect=document.getElementById('time');
+    const today=new Date();
+    const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    dateInput.min=localToday;
+    function updateAvailableTimes(){
+      timeSelect.innerHTML='';
+      const placeholder=document.createElement('option');
+      placeholder.value='';
+      placeholder.textContent='Alege ora';
+      timeSelect.appendChild(placeholder);
+      if(!dateInput.value){
+        placeholder.textContent='Selectează mai întâi data';
+        return;
+      }
+      const day=new Date(dateInput.value+'T12:00:00').getDay();
+      if(day===0){
+        placeholder.textContent='Service-ul este închis duminica';
+        timeSelect.disabled=true;
+        return;
+      }
+      timeSelect.disabled=false;
+      const lastHour=day===6?12:17;
+      for(let hour=9;hour<=lastHour;hour++){
+        const option=document.createElement('option');
+        option.value=String(hour).padStart(2,'0')+':00';
+        option.textContent=option.value;
+        timeSelect.appendChild(option);
+      }
+    }
+    dateInput.addEventListener('change',updateAvailableTimes);
+    updateAvailableTimes();
+    document.getElementById('appointmentForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      const message=document.getElementById('formMessage');
+      message.style.display='block';
+      message.textContent='Formularul este pregătit. Pentru trimiterea și salvarea programărilor trebuie conectat proiectul Supabase. Nu s-a transmis încă nicio solicitare.';
+    });
+  </script>
 </body>
 </html>
