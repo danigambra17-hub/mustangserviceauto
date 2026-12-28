@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mustang Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#101114;--panel:#1b1e24;--line:#34363c;--gold:#e7a43b;--text:#f5f5f2;--muted:#a6a8ad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:1px}.brand span{color:var(--gold)}
+main{width:min(1050px,calc(100% - 30px));margin:35px auto}
+h1{font-size:30px;margin:0 0 8px}p{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:20px 0}
+input{display:block;width:100%;padding:14px;margin:10px 0;background:#111318;color:white;border:1px solid var(--line);border-radius:8px;font-size:16px}
+button{background:var(--gold);color:#17130d;border:0;border-radius:8px;padding:13px 18px;font-weight:bold;font-size:15px;cursor:pointer}
+button.secondary{background:#292c32;color:white;border:1px solid var(--line)}
+button:disabled{opacity:.5}
+.hidden{display:none!important}
+.message{padding:12px;border-radius:8px;background:#302b22;color:#f4bd63;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#22252b;padding:18px;border-radius:10px;border:1px solid var(--line)}
+.stat strong{display:block;font-size:28px;color:var(--gold);margin-top:8px}
+.appointment{padding:17px 0;border-bottom:1px solid var(--line)}
+.appointment:last-child{border-bottom:0}
+.appointment h3{margin:0 0 8px}
+.details{color:var(--muted);font-size:14px;line-height:1.7}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#302b22;color:#f4bd63;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.card{padding:17px}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span>M</span> MUSTANG SERVICE AUTO · ADMIN</div>
+ <button class="secondary hidden" id="logout">Deconectare</button>
+</header>
+<main>
+ <section id="loginSection" class="card">
+  <h1>Autentificare</h1>
+  <p>Acces rezervat administratorului Mustang Service Auto.</p>
+  <form id="loginForm">
+   <input id="email" type="email" placeholder="Adresa de e-mail" required autocomplete="username">
+   <input id="password" type="password" placeholder="Parola" required autocomplete="current-password">
+   <button type="submit" id="loginButton">Intră în panou</button>
+  </form>
+  <div id="loginMessage" class="message hidden"></div>
+ </section>
+
+ <section id="dashboard" class="hidden">
+  <h1>Panou de administrare</h1>
+  <p>Programările primite prin site-ul Mustang Service Auto.</p>
+  <div class="stats">
+   <div class="stat">Total programări<strong id="total">0</strong></div>
+   <div class="stat">În așteptare<strong id="pending">0</strong></div>
+   <div class="stat">Confirmate<strong id="confirmed">0</strong></div>
+  </div>
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <h2>Programări</h2>
+    <button id="refresh">Reîncarcă lista</button>
+   </div>
+   <div id="appointments"><p>Se încarcă programările...</p></div>
+   <div id="listMessage" class="message hidden"></div>
+  </div>
+ </section>
+</main>
+<script>
+const SUPABASE_URL = 'https://yfscltqfjarsxzshxocq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_RuiE5svuE5r47CjqgYFaYQ_rs0GyaK8';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const loginSection=document.getElementById('loginSection');
+const dashboard=document.getElementById('dashboard');
+const logoutButton=document.getElementById('logout');
+const loginMessage=document.getElementById('loginMessage');
+const listMessage=document.getElementById('listMessage');
+
+function showMessage(element,text){
+ element.textContent=text;
+ element.classList.remove('hidden');
+}
+function showDashboard(){
+ loginSection.classList.add('hidden');
+ dashboard.classList.remove('hidden');
+ logoutButton.classList.remove('hidden');
+ loadAppointments();
+}
+function showLogin(){
+ dashboard.classList.add('hidden');
+ loginSection.classList.remove('hidden');
+ logoutButton.classList.add('hidden');
+}
+
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=document.getElementById('loginButton');
+ button.disabled=true;
+ loginMessage.classList.add('hidden');
+ const {data,error}=await db.auth.signInWithPassword({
+  email:document.getElementById('email').value.trim(),
+  password:document.getElementById('password').value
+ });
+ button.disabled=false;
+ if(error){showMessage(loginMessage,'Autentificare nereușită. Verifică datele și încearcă din nou.');return;}
+ showDashboard();
+});
+
+logoutButton.addEventListener('click',async()=>{
+ await db.auth.signOut();
+ showLogin();
+});
+
+document.getElementById('refresh').addEventListener('click',loadAppointments);
+
+async function loadAppointments(){
+ const container=document.getElementById('appointments');
+ container.innerHTML='<p>Se încarcă programările...</p>';
+ listMessage.classList.add('hidden');
+
+ const {data,error}=await db.from('appointments')
+  .select('*')
+  .order('created_at',{ascending:false});
+
+ if(error){
+  container.innerHTML='';
+  showMessage(listMessage,'Nu am putut încărca programările. Verifică permisiunile administratorului în Supabase.');
+  return;
+ }
+
+ const rows=data||[];
+ document.getElementById('total').textContent=rows.length;
+ document.getElementById('pending').textContent=rows.filter(x=>(x.status||'pending').toLowerCase()==='pending').length;
+ document.getElementById('confirmed').textContent=rows.filter(x=>(x.status||'').toLowerCase()==='confirmed').length;
+
+ if(!rows.length){container.innerHTML='<p>Nu există încă programări înregistrate.</p>';return;}
+
+ container.innerHTML='';
+ rows.forEach(row=>{
+  const item=document.createElement('article');
+  item.className='appointment';
+  const heading=document.createElement('h3');
+  heading.textContent=row.Nume||'Client fără nume';
+  const tag=document.createElement('span');
+  tag.className='tag';
+  tag.textContent=row.status||'pending';
+  const details=document.createElement('div');
+  details.className='details';
+  const lines=[
+   'Telefon: '+(row.telefon||'—'),
+   'E-mail: '+(row.email||'—'),
+   'Vehicul: '+(row.marca_model||'—'),
+   'Data: '+(row.data_programarii||'—'),
+   'Ora: '+(row.ora_programarii||'—'),
+   'Detalii: '+(row.observatii||'—')
+  ];
+  details.textContent=lines.join('\n');
+  details.style.whiteSpace='pre-line';
+  item.append(heading,tag,details);
+  container.appendChild(item);
+ });
+}
+
+(async()=>{
+ const {data}=await db.auth.getSession();
+ if(data.session) showDashboard();
+ else showLogin();
+})();
+</script>
+</body>
+</html>
